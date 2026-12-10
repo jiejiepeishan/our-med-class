@@ -7,28 +7,41 @@ const MODES = [
   { id: "map", label: "Map" },
   { id: "why", label: "Why" },
   { id: "connect", label: "Connect" },
+  { id: "toxins", label: "Toxins" },
 ];
 
 const FLOOR_CAPTION =
   "The basal lamina is the thin sheet the cells sit on. The reticular lamina is the fibrous layer under it. Together they are the basement membrane.";
 
-function WhyCard({ junction, lead, revealed }) {
+function WhyCard({ junction, lead, revealed, startOpen = true, toxinFirst = false }) {
   const [placeId, setPlaceId] = useState(null);
+  const [open, setOpen] = useState(startOpen);
+  const [toxinOpen, setToxinOpen] = useState(toxinFirst);
   const place = junction.seenIn.find((item) => item.id === placeId) ?? null;
 
   useEffect(() => {
     setPlaceId(null);
-  }, [junction.id]);
+    setOpen(startOpen);
+    setToxinOpen(toxinFirst);
+  }, [junction.id, startOpen, toxinFirst]);
 
   return (
-    <article className="why-card">
+    <>
+    <article className={open ? "why-card" : "why-card is-shut"}>
       {revealed ? <p className="shown">Shown, so you can place it.</p> : null}
       {lead ? <p className="after">{lead}</p> : null}
-      <header className="why-title">
+      <button
+        type="button"
+        className="why-title"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+      >
         <i style={{ background: junction.color }} />
-        <h2>{junction.name}</h2>
-        <span>{junction.hook}</span>
-      </header>
+        <span className="fold-title">{junction.name}</span>
+        <span className="fold-hook">{junction.hook}</span>
+        <span className="fold-mark">{open ? "Hide" : "Show"}</span>
+      </button>
+      {open ? (
       <dl>
         <div>
           <dt>Need</dt>
@@ -73,7 +86,29 @@ function WhyCard({ junction, lead, revealed }) {
           </dd>
         </div>
       </dl>
+      ) : null}
     </article>
+    {junction.toxin ? (
+      <article className={toxinOpen ? "why-card toxin-card" : "why-card toxin-card is-shut"}>
+        <button
+          type="button"
+          className="why-title"
+          aria-expanded={toxinOpen}
+          onClick={() => setToxinOpen((current) => !current)}
+        >
+          <span className="fold-title">{junction.toxin.title}</span>
+          <span className="fold-mark">{toxinOpen ? "Hide" : "Show"}</span>
+        </button>
+        {toxinOpen ? (
+          <div className="toxin-body">
+            {junction.toxin.paragraphs.map((text) => (
+              <p key={text.slice(0, 32)}>{text}</p>
+            ))}
+          </div>
+        ) : null}
+      </article>
+    ) : null}
+    </>
   );
 }
 
@@ -101,8 +136,16 @@ export default function StudyScreen({ lecture, onBack }) {
   const peeked = partById(peekId);
   const missed = lecture.junctions.find((item) => item.id === missId);
   const answer = lecture.junctions.find((item) => item.id === cue.junctionId);
+  const toxinJunction = lecture.junctions.find((item) => item.toxin) ?? null;
+  const modes = toxinJunction ? MODES : MODES.filter((item) => item.id !== "toxins");
   const focusId =
-    mode === "map" ? mapFocusId : mode === "why" ? selectedId : layerId || (solved ? cue.junctionId : missId);
+    mode === "map"
+      ? mapFocusId
+      : mode === "why"
+        ? selectedId
+        : mode === "toxins"
+          ? toxinJunction?.id
+          : layerId || (solved ? cue.junctionId : missId);
   const caption = partById(focusId)?.blurb ?? FLOOR_CAPTION;
 
   function changeMode(next) {
@@ -111,6 +154,7 @@ export default function StudyScreen({ lecture, onBack }) {
   }
 
   function pick(id) {
+    if (mode === "toxins") return;
     const layer = lecture.layers.some((item) => item.id === id);
     if (mode === "map") {
       setMapFocusId(id);
@@ -174,6 +218,16 @@ export default function StudyScreen({ lecture, onBack }) {
       missId: null,
       showGapZone: selectedId === "gap",
     };
+  } else if (mode === "toxins") {
+    figure = {
+      labelMode: "active",
+      activeId: toxinJunction?.id ?? null,
+      dimOthers: true,
+      interactive: false,
+      prompt: null,
+      missId: null,
+      showGapZone: false,
+    };
   } else {
     figure = {
       labelMode: solved ? "active" : "none",
@@ -203,7 +257,7 @@ export default function StudyScreen({ lecture, onBack }) {
       </header>
 
       <div className="modes" role="tablist" aria-label="Study mode">
-        {MODES.map((item) => (
+        {modes.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -277,6 +331,13 @@ export default function StudyScreen({ lecture, onBack }) {
               : "The note under the picture explains this layer."}
           </p>
           {selected ? <WhyCard junction={selected} /> : null}
+        </section>
+      ) : null}
+
+      {mode === "toxins" && toxinJunction ? (
+        <section className="why-panel">
+          <p className="hint">How a bacterium can open the tight junction.</p>
+          <WhyCard junction={toxinJunction} startOpen={false} toxinFirst />
         </section>
       ) : null}
 
