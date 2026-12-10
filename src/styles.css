@@ -545,10 +545,16 @@ h1 {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
   margin-bottom: 6px;
+  text-align: left;
 }
 
-.why-title h2 {
+.why-card.is-shut .why-title {
+  margin-bottom: 0;
+}
+
+.fold-title {
   font-family: var(--serif);
   font-size: 1.35rem;
   font-weight: 560;
@@ -556,10 +562,50 @@ h1 {
   font-variation-settings: "SOFT" 30, "wght" 560;
 }
 
-.why-title span {
+.fold-hook {
   margin-left: auto;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+.fold-mark {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.why-card + .toxin-card {
+  margin-top: 12px;
+}
+
+.toxin-story + .toxin-story {
+  margin-top: 8px;
+}
+
+.toxin-scene {
+  margin: 8px 0 0;
+}
+
+.toxin-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+
+.toxin-scene figcaption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.toxin-body p {
+  margin: 0;
+  padding: 10px 0 4px;
+  border-top: 1px solid #f0e6da;
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 .why-card dl {
@@ -595,13 +641,23 @@ h1 {
   gap: 6px;
 }
 
-.chips span {
+.chips button {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--chip);
   color: var(--chip-ink);
   font-size: 0.78rem;
   font-weight: 500;
+}
+
+.chips button[aria-pressed="true"] {
+  background: #1f6a45;
+  color: #f4efe6;
+}
+
+.place-how {
+  margin-top: 10px;
+  line-height: 1.4;
 }
 
 .cue {

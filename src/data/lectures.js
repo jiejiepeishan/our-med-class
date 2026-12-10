@@ -49,6 +49,11 @@ export const lectures = [
             how: "Airway cells use the seal to separate the air side from the tissue underneath. It holds the thin fluid layer on the surface in place and limits what an inhaled particle or microbe can pass between the lining cells.",
           },
           {
+            id: "bladder",
+            label: "Urinary bladder",
+            how: "Umbrella cells line the bladder. Their seal is very tight, so urine stays in the lumen and does not seep back into the bladder wall.",
+          },
+          {
             id: "bbb",
             label: "Blood–brain barrier",
             how: "Brain capillary cells, rather than the epithelium in the picture, pack this same seal until almost nothing slips between them. A substance has to be carried through the cell, which is why many drugs never reach the brain.",
