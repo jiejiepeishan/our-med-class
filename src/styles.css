@@ -79,6 +79,34 @@ p {
   color: var(--muted);
 }
 
+.home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-top .eyebrow {
+  margin: 0;
+}
+
+.version-chip {
+  flex: none;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdf9;
+  color: #6d675f;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.version-chip:disabled {
+  opacity: 0.7;
+}
+
 h1 {
   font-family: var(--serif);
   font-weight: 560;

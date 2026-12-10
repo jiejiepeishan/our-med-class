@@ -1,9 +1,34 @@
+import { useState } from "react";
+import { version } from "../../package.json";
 import { lectures } from "../data/lectures.js";
+import { refreshForUpdates } from "../refreshApp.js";
+
+function VersionChip() {
+  const [updating, setUpdating] = useState(false);
+
+  return (
+    <button
+      type="button"
+      className="version-chip"
+      aria-label={`Version ${version}. Refresh to check for updates.`}
+      disabled={updating}
+      onClick={() => {
+        setUpdating(true);
+        refreshForUpdates();
+      }}
+    >
+      {updating ? "Updating" : `v${version}`}
+    </button>
+  );
+}
 
 export default function HomeScreen({ onOpen }) {
   return (
     <main className="screen home">
-      <p className="eyebrow">A pocket class</p>
+      <div className="home-top">
+        <p className="eyebrow">A pocket class</p>
+        <VersionChip />
+      </div>
       <h1>Our med class</h1>
       <p className="lede">
         One picture stays up. Map the parts, ask why they exist, then connect
