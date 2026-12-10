@@ -574,13 +574,35 @@ h1 {
   font-weight: 600;
 }
 
-.toxin-card {
+.why-card + .toxin-card {
   margin-top: 12px;
+}
+
+.toxin-story + .toxin-story {
+  margin-top: 8px;
+}
+
+.toxin-scene {
+  margin: 8px 0 0;
+}
+
+.toxin-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: var(--sans);
+}
+
+.toxin-scene figcaption {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
 }
 
 .toxin-body p {
   margin: 0;
-  padding: 10px 0;
+  padding: 10px 0 4px;
   border-top: 1px solid #f0e6da;
   font-size: 0.95rem;
   line-height: 1.4;

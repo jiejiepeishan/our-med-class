@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import CellFigure from "./CellFigure.jsx";
 import NotesSheet from "./NotesSheet.jsx";
+import ToxinScenes, { TOXIN_SCENES } from "./ToxinScenes.jsx";
 import { useNotes } from "../useNotes.js";
 
 const MODES = [
@@ -13,23 +14,47 @@ const MODES = [
 const FLOOR_CAPTION =
   "The basal lamina is the thin sheet the cells sit on. The reticular lamina is the fibrous layer under it. Together they are the basement membrane.";
 
-function WhyCard({ junction, lead, revealed, startOpen = true, toxinFirst = false }) {
-  const [placeId, setPlaceId] = useState(null);
+function ToxinCard({ toxin, startOpen = true }) {
   const [open, setOpen] = useState(startOpen);
-  const [toxinOpen, setToxinOpen] = useState(toxinFirst);
+
+  return (
+    <article className={open ? "why-card toxin-card" : "why-card toxin-card is-shut"}>
+      <button
+        type="button"
+        className="why-title"
+        aria-expanded={open}
+        onClick={() => setOpen((current) => !current)}
+      >
+        <span className="fold-title">{toxin.title}</span>
+        <span className="fold-mark">{open ? "Hide" : "Show"}</span>
+      </button>
+      {open ? (
+        <div className="toxin-body">
+          {toxin.paragraphs.map((text, index) => (
+            <div className="toxin-story" key={text.slice(0, 32)}>
+              <ToxinScenes scene={TOXIN_SCENES[index]} />
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+    </article>
+  );
+}
+
+function WhyCard({ junction }) {
+  const [placeId, setPlaceId] = useState(null);
+  const [open, setOpen] = useState(true);
   const place = junction.seenIn.find((item) => item.id === placeId) ?? null;
 
   useEffect(() => {
     setPlaceId(null);
-    setOpen(startOpen);
-    setToxinOpen(toxinFirst);
-  }, [junction.id, startOpen, toxinFirst]);
+    setOpen(true);
+  }, [junction.id]);
 
   return (
     <>
     <article className={open ? "why-card" : "why-card is-shut"}>
-      {revealed ? <p className="shown">Shown, so you can place it.</p> : null}
-      {lead ? <p className="after">{lead}</p> : null}
       <button
         type="button"
         className="why-title"
@@ -88,26 +113,7 @@ function WhyCard({ junction, lead, revealed, startOpen = true, toxinFirst = fals
       </dl>
       ) : null}
     </article>
-    {junction.toxin ? (
-      <article className={toxinOpen ? "why-card toxin-card" : "why-card toxin-card is-shut"}>
-        <button
-          type="button"
-          className="why-title"
-          aria-expanded={toxinOpen}
-          onClick={() => setToxinOpen((current) => !current)}
-        >
-          <span className="fold-title">{junction.toxin.title}</span>
-          <span className="fold-mark">{toxinOpen ? "Hide" : "Show"}</span>
-        </button>
-        {toxinOpen ? (
-          <div className="toxin-body">
-            {junction.toxin.paragraphs.map((text) => (
-              <p key={text.slice(0, 32)}>{text}</p>
-            ))}
-          </div>
-        ) : null}
-      </article>
-    ) : null}
+    {junction.toxin ? <ToxinCard toxin={junction.toxin} startOpen={false} /> : null}
     </>
   );
 }
@@ -337,7 +343,7 @@ export default function StudyScreen({ lecture, onBack }) {
       {mode === "toxins" && toxinJunction ? (
         <section className="why-panel">
           <p className="hint">How a bacterium can open the tight junction.</p>
-          <WhyCard junction={toxinJunction} startOpen={false} toxinFirst />
+          <ToxinCard toxin={toxinJunction.toxin} />
         </section>
       ) : null}
 
@@ -356,7 +362,10 @@ export default function StudyScreen({ lecture, onBack }) {
           ) : null}
           {solved && answer ? (
             <>
-              <WhyCard junction={answer} lead={cue.after} revealed={revealed} />
+              <article className="why-card">
+                {revealed ? <p className="shown">Shown, so you can place it.</p> : null}
+                <p className="after">{cue.after}</p>
+              </article>
               <button type="button" className="next" onClick={nextCue}>
                 {cueIndex === lecture.cues.length - 1 ? "Practice again" : "Next cue"}
               </button>
