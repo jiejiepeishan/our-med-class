@@ -595,13 +595,23 @@ h1 {
   gap: 6px;
 }
 
-.chips span {
+.chips button {
   padding: 4px 10px;
   border-radius: 999px;
   background: var(--chip);
   color: var(--chip-ink);
   font-size: 0.78rem;
   font-weight: 500;
+}
+
+.chips button[aria-pressed="true"] {
+  background: #1f6a45;
+  color: #f4efe6;
+}
+
+.place-how {
+  margin-top: 10px;
+  line-height: 1.4;
 }
 
 .cue {

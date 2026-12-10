@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CellFigure from "./CellFigure.jsx";
 import NotesSheet from "./NotesSheet.jsx";
 import { useNotes } from "../useNotes.js";
@@ -13,6 +13,13 @@ const FLOOR_CAPTION =
   "The basal lamina is the thin sheet the cells sit on. The reticular lamina is the fibrous layer under it. Together they are the basement membrane.";
 
 function WhyCard({ junction, lead, revealed }) {
+  const [placeId, setPlaceId] = useState(null);
+  const place = junction.seenIn.find((item) => item.id === placeId) ?? null;
+
+  useEffect(() => {
+    setPlaceId(null);
+  }, [junction.id]);
+
   return (
     <article className="why-card">
       {revealed ? <p className="shown">Shown, so you can place it.</p> : null}
@@ -41,10 +48,28 @@ function WhyCard({ junction, lead, revealed }) {
         </div>
         <div>
           <dt>Seen in</dt>
-          <dd className="chips">
-            {junction.seenIn.map((place) => (
-              <span key={place.id}>{place.label}</span>
-            ))}
+          <dd>
+            <div className="chips">
+              {junction.seenIn.map((item) => {
+                const open = item.id === placeId;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    aria-pressed={open}
+                    aria-controls={open ? `place-${junction.id}` : undefined}
+                    onClick={() => setPlaceId(open ? null : item.id)}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            {place ? (
+              <p className="place-how" id={`place-${junction.id}`}>
+                {place.how}
+              </p>
+            ) : null}
           </dd>
         </div>
       </dl>
