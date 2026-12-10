@@ -13,6 +13,14 @@ export default function App() {
       : "Our med class";
   }, [lecture]);
 
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("updated")) return;
+    url.searchParams.delete("updated");
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    window.history.replaceState(null, "", next);
+  }, []);
+
   return (
     <div className="scroll">
       {lecture ? (
