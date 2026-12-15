@@ -8,7 +8,7 @@ const MODES = [
   { id: "map", label: "Map" },
   { id: "why", label: "Why" },
   { id: "connect", label: "Connect" },
-  { id: "toxins", label: "Toxins" },
+  { id: "toxins", label: "Fails" },
 ];
 
 const FLOOR_CAPTION =
