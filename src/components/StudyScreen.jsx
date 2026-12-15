@@ -42,6 +42,21 @@ function ToxinCard({ toxin, startOpen = true }) {
   );
 }
 
+function BreakCard({ part }) {
+  if (!part?.breaks) return null;
+  return (
+    <article className="why-card break-card">
+      <p className="eyebrow">{part.name}</p>
+      <p className="fold-title">{part.breaks.title}</p>
+      <div className="toxin-body">
+        {part.breaks.paragraphs.map((text) => (
+          <p key={text.slice(0, 40)}>{text}</p>
+        ))}
+      </div>
+    </article>
+  );
+}
+
 function WhyCard({ junction }) {
   const [placeId, setPlaceId] = useState(null);
   const [open, setOpen] = useState(true);
@@ -133,6 +148,7 @@ export default function StudyScreen({ lecture, onBack }) {
   const [missCount, setMissCount] = useState(0);
 
   const [layerId, setLayerId] = useState(null);
+  const [breakId, setBreakId] = useState("tight");
 
   const cue = lecture.cues[cueIndex];
   const partById = (id) =>
@@ -150,7 +166,7 @@ export default function StudyScreen({ lecture, onBack }) {
       : mode === "why"
         ? selectedId
         : mode === "toxins"
-          ? toxinJunction?.id
+          ? breakId
           : layerId || (solved ? cue.junctionId : missId);
   const caption = partById(focusId)?.blurb ?? FLOOR_CAPTION;
 
@@ -160,7 +176,10 @@ export default function StudyScreen({ lecture, onBack }) {
   }
 
   function pick(id) {
-    if (mode === "toxins") return;
+    if (mode === "toxins") {
+      setBreakId(id);
+      return;
+    }
     const layer = lecture.layers.some((item) => item.id === id);
     if (mode === "map") {
       setMapFocusId(id);
@@ -227,12 +246,12 @@ export default function StudyScreen({ lecture, onBack }) {
   } else if (mode === "toxins") {
     figure = {
       labelMode: "active",
-      activeId: toxinJunction?.id ?? null,
+      activeId: breakId,
       dimOthers: true,
-      interactive: false,
+      interactive: true,
       prompt: null,
       missId: null,
-      showGapZone: false,
+      showGapZone: breakId === "gap",
     };
   } else {
     figure = {
@@ -340,10 +359,18 @@ export default function StudyScreen({ lecture, onBack }) {
         </section>
       ) : null}
 
-      {mode === "toxins" && toxinJunction ? (
+      {mode === "toxins" ? (
         <section className="why-panel">
-          <p className="hint">How a bacterium can open the tight junction.</p>
-          <ToxinCard toxin={toxinJunction.toxin} />
+          <p className="hint">
+            {breakId === "tight"
+              ? "Tap a spot. This note is what happens when the seal fails."
+              : "Tap a spot. The note says what happens when that part fails."}
+          </p>
+          {breakId === "tight" && toxinJunction?.toxin ? (
+            <ToxinCard toxin={toxinJunction.toxin} />
+          ) : (
+            <BreakCard part={partById(breakId)} />
+          )}
         </section>
       ) : null}
 
