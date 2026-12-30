@@ -91,6 +91,12 @@ function WhyCard({ junction }) {
           <dt>Does</dt>
           <dd>{junction.does}</dd>
         </div>
+        {junction.apoptosis ? (
+          <div>
+            <dt>Apoptosis</dt>
+            <dd>{junction.apoptosis}</dd>
+          </div>
+        ) : null}
         <div>
           <dt>Where</dt>
           <dd>{junction.where}</dd>

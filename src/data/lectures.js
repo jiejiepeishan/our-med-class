@@ -195,7 +195,9 @@ export const lectures = [
           "A gap junction is a channel through the side wall. Connexins of two cells dock end to end, and ions and small signals pass straight from one cytosol into the other.",
         miss: "That’s a gap junction, a channel along the side wall.",
         need: "Neighbors must share ions and small signals right now.",
-        does: "A channel of connexins opens from one cytosol straight into the next.",
+        does: "Six connexins form one half-channel, and two halves dock to join the cytosol of neighboring cells. Ions cross, so an electrical signal can pass. Small molecules cross too, including IP3, cAMP, and small metabolites, so the neighbors share a signal and a little of their chemistry.",
+        apoptosis:
+          "An open channel can carry a death message from a dying cell into its neighbor. The messenger is IP3, inositol trisphosphate, which crosses far more easily than calcium. In the next cell, IP3 opens a channel on the endoplasmic reticulum, calcium leaves that store, and mitochondria can take up so much that apoptosis starts. The neighbor usually needs a second stress as well, so IP3 by itself is not always enough. This spread is bystander death. A closed channel stops the message.",
         where:
           "Anywhere along the side wall. Channels, not a fourth band under the desmosome.",
         ifWeak:
